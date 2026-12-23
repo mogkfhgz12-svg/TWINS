@@ -3,514 +3,413 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TWINS | Cyber Academy</title>
+<title>TWINS | Cyber World</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root {
-    --bg: #080808;
-    --panel: #121212;
-    --red: #e50920;
-    --red2: #900014;
-    --text: #f5f5f5;
-    --muted: #aaa;
-    --border: #292929;
+    --bg:#080808;
+    --panel:#121212;
+    --red:#e50920;
+    --border:#292929;
+    --text:#f5f5f5;
+    --muted:#aaa;
 }
 
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
 }
 
 body {
-    font-family: 'Cairo', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
+    font-family:Cairo,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
 }
 
-button, input, textarea, select {
-    font-family: inherit;
+button,input,textarea {
+    font-family:inherit;
 }
 
-button {
-    cursor: pointer;
-}
-
-.hidden {
-    display: none !important;
-}
-
-/* شاشة البداية */
-
-#splash {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    background:
-        linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.9)),
-        url("assets/splash.png") center/cover no-repeat,
-        #080808;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    transition: opacity .7s;
-}
-
-.splash-title {
-    color: var(--red);
-    font-size: clamp(45px, 10vw, 85px);
-    font-weight: 900;
-    text-shadow: 0 0 25px #e50920;
-    letter-spacing: 5px;
-}
-
-.splash-subtitle {
-    color: white;
-    margin-top: 10px;
-    letter-spacing: 3px;
-}
-
-#enterBtn {
-    margin-top: 35px;
-    background: var(--red);
-    color: white;
-    border: none;
-    padding: 13px 38px;
-    border-radius: 8px;
-    font-size: 17px;
-    font-weight: bold;
-    box-shadow: 0 0 25px #e5092055;
-}
-
-/* الشريط العلوي */
+button {cursor:pointer}
+.hidden {display:none!important}
 
 header {
-    background: #0d0d0d;
-    border-bottom: 1px solid var(--border);
-    padding: 15px 5%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: sticky;
-    top: 0;
-    z-index: 50;
+    background:#0d0d0d;
+    border-bottom:1px solid var(--border);
+    padding:14px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:50;
 }
 
 .logo {
-    font-size: 27px;
-    color: var(--red);
-    font-weight: 900;
-    text-shadow: 0 0 12px #e5092055;
+    font-size:27px;
+    color:var(--red);
+    font-weight:900;
+    text-shadow:0 0 15px #e5092055;
 }
-
-.header-actions {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-}
-
-/* الأزرار */
 
 .btn {
-    border: none;
-    border-radius: 7px;
-    padding: 10px 17px;
-    font-weight: bold;
-    transition: .2s;
+    border:0;
+    border-radius:7px;
+    padding:10px 16px;
+    font-weight:bold;
+    margin:3px;
 }
 
-.btn-red {
-    background: var(--red);
-    color: white;
+.red {
+    background:var(--red);
+    color:white;
 }
 
-.btn-dark {
-    background: #202020;
-    color: white;
-    border: 1px solid #383838;
+.dark {
+    background:#222;
+    color:white;
+    border:1px solid #444;
 }
-
-.btn:hover {
-    transform: translateY(-2px);
-    filter: brightness(1.15);
-}
-
-/* المحتوى */
 
 .container {
-    width: 90%;
-    max-width: 1150px;
-    margin: auto;
+    width:90%;
+    max-width:1150px;
+    margin:auto;
 }
 
 .hero {
-    margin-top: 35px;
-    padding: 55px 25px;
-    text-align: center;
-    border: 1px solid #3b1118;
-    border-radius: 15px;
-    background:
-        radial-gradient(ellipse at center, #3b080f 0%, #16090b 45%, #0b0b0b 100%);
+    margin-top:30px;
+    padding:60px 20px;
+    text-align:center;
+    border:1px solid #54101b;
+    border-radius:15px;
+    background:radial-gradient(ellipse,#390810,#16090b 55%,#0b0b0b);
 }
 
 .hero h1 {
-    font-size: clamp(28px, 6vw, 48px);
-    color: var(--red);
-    font-weight: 900;
+    color:var(--red);
+    font-size:clamp(30px,6vw,50px);
+    font-weight:900;
 }
 
 .hero p {
-    color: #ccc;
-    margin-top: 12px;
-    line-height: 2;
+    color:#ccc;
+    line-height:2;
+    margin-top:10px;
 }
 
-.section-heading {
-    margin: 35px 0 20px;
-    border-right: 4px solid var(--red);
-    padding-right: 12px;
-    font-size: 22px;
+.heading {
+    margin:35px 0 20px;
+    border-right:4px solid var(--red);
+    padding-right:12px;
+    font-size:22px;
 }
 
 .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 17px;
-    margin-bottom: 30px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:17px;
 }
 
 .card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 20px;
-    transition: .25s;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:20px;
+    transition:.2s;
 }
 
 .card:hover {
-    border-color: var(--red);
-    transform: translateY(-4px);
-    box-shadow: 0 5px 25px #e5092015;
+    border-color:var(--red);
+    transform:translateY(-3px);
+    box-shadow:0 5px 25px #e5092015;
 }
 
 .card h3 {
-    color: white;
-    font-size: 19px;
-    margin-bottom: 8px;
+    margin-bottom:9px;
+    font-size:19px;
 }
 
 .card p {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.9;
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.9;
 }
 
 .card button {
-    margin-top: 15px;
+    margin-top:15px;
 }
 
-/* الدروس */
-
-.lesson {
-    background: #151515;
-    border: 1px solid #292929;
-    border-radius: 10px;
-    padding: 18px;
-    margin-bottom: 13px;
+#partsArea,#articleArea {
+    margin-top:35px;
 }
 
-.lesson h3 {
-    color: var(--red);
-    margin-bottom: 8px;
+.part-card {
+    cursor:pointer;
 }
 
-.lesson p {
-    color: #ccc;
-    line-height: 1.9;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
+.part-number {
+    color:var(--red);
+    font-size:13px;
+    margin-bottom:8px;
+    font-weight:bold;
 }
 
-.lesson-links {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 12px;
+.article {
+    background:#111;
+    border:1px solid #3c1118;
+    border-radius:13px;
+    padding:25px;
+    margin-top:20px;
 }
 
-.lesson-links a {
-    color: white;
-    background: #8e0718;
-    text-decoration: none;
-    padding: 7px 13px;
-    border-radius: 6px;
-    font-size: 13px;
+.article h1 {
+    color:var(--red);
+    font-size:27px;
+    margin-bottom:20px;
 }
 
-/* لوحة المالك */
+.article-content {
+    color:#ddd;
+    font-size:16px;
+    line-height:2.3;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
+
+.article-navigation {
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    margin-top:25px;
+    gap:10px;
+}
 
 .admin-panel {
-    background: #111;
-    border: 1px solid #5d101a;
-    border-radius: 13px;
-    padding: 22px;
-    margin: 30px 0;
+    background:#111;
+    border:1px solid #65111d;
+    border-radius:13px;
+    padding:22px;
+    margin:35px 0;
 }
 
 .admin-panel h2 {
-    color: var(--red);
-    margin-bottom: 20px;
+    color:var(--red);
+    margin-bottom:20px;
 }
 
 .admin-box {
-    border: 1px solid #333;
-    background: #171717;
-    padding: 17px;
-    border-radius: 10px;
-    margin-bottom: 17px;
+    background:#181818;
+    border:1px solid #333;
+    padding:18px;
+    border-radius:10px;
+    margin-bottom:18px;
 }
 
 .admin-box h3 {
-    margin-bottom: 12px;
+    margin-bottom:12px;
 }
 
 .field {
-    width: 100%;
-    background: #080808;
-    border: 1px solid #383838;
-    color: white;
-    border-radius: 7px;
-    padding: 12px;
-    margin-bottom: 10px;
-    outline: none;
+    width:100%;
+    background:#080808;
+    color:white;
+    border:1px solid #444;
+    border-radius:7px;
+    padding:12px;
+    margin-bottom:10px;
+    outline:none;
 }
 
 .field:focus {
-    border-color: var(--red);
+    border-color:var(--red);
 }
 
 textarea.field {
-    min-height: 100px;
-    resize: vertical;
+    min-height:150px;
+    resize:vertical;
+    line-height:2;
 }
 
 .admin-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    padding: 12px;
-    background: #202020;
-    border-radius: 7px;
-    margin-top: 8px;
-    flex-wrap: wrap;
+    background:#222;
+    padding:12px;
+    border-radius:7px;
+    margin-top:9px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
 }
 
 .delete-btn {
-    background: #8e0718;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    padding: 6px 12px;
+    background:#9b0016;
+    color:white;
+    border:0;
+    border-radius:5px;
+    padding:7px 12px;
 }
 
-/* نافذة تسجيل الدخول */
-
 .modal {
-    position: fixed;
-    inset: 0;
-    background: #000d;
-    z-index: 2000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 15px;
+    position:fixed;
+    inset:0;
+    background:#000d;
+    z-index:2000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
 }
 
 .modal-box {
-    background: #121212;
-    border: 1px solid var(--red);
-    width: 100%;
-    max-width: 400px;
-    padding: 25px;
-    border-radius: 13px;
-    box-shadow: 0 0 35px #e5092022;
+    background:#141414;
+    border:1px solid var(--red);
+    width:100%;
+    max-width:400px;
+    padding:25px;
+    border-radius:13px;
 }
 
 .modal-box h2 {
-    text-align: center;
-    color: var(--red);
-    margin-bottom: 20px;
+    text-align:center;
+    color:var(--red);
+    margin-bottom:20px;
 }
-
-.modal-buttons {
-    display: flex;
-    gap: 10px;
-}
-
-.modal-buttons button {
-    flex: 1;
-}
-
-/* الرسائل */
 
 #status {
-    position: fixed;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #202020;
-    border: 1px solid var(--red);
-    color: white;
-    padding: 12px 20px;
-    border-radius: 8px;
-    z-index: 3000;
-    max-width: 90%;
-    text-align: center;
+    position:fixed;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#222;
+    border:1px solid var(--red);
+    color:white;
+    padding:12px 20px;
+    border-radius:8px;
+    z-index:3000;
+    max-width:90%;
+    text-align:center;
 }
 
 footer {
-    text-align: center;
-    color: #777;
-    border-top: 1px solid #222;
-    padding: 25px 10px;
-    margin-top: 50px;
+    text-align:center;
+    color:#777;
+    border-top:1px solid #222;
+    padding:25px;
+    margin-top:50px;
 }
 
 @media(max-width:600px) {
-    header {
-        padding: 12px 4%;
-    }
-
-    .logo {
-        font-size: 21px;
-    }
-
-    .btn {
-        padding: 8px 11px;
-        font-size: 12px;
-    }
-
-    .hero {
-        padding: 40px 15px;
-    }
+    header {padding:12px 4%}
+    .logo {font-size:21px}
+    .btn {padding:8px 11px;font-size:12px}
+    .hero {padding:40px 15px}
+    .article {padding:17px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- شاشة البداية -->
-<div id="splash">
-    <div class="splash-title">TWINS</div>
-    <div class="splash-subtitle">CYBER SECURITY ACADEMY</div>
-    <button id="enterBtn">دخول المنصة</button>
-</div>
-
-<!-- الهيدر -->
 <header>
     <div class="logo">༺ TWINS ༻</div>
 
-    <div class="header-actions">
-        <button class="btn btn-dark" id="ownerLoginBtn">
-            دخول المالك
-        </button>
-
-        <button class="btn btn-red hidden" id="logoutBtn">
-            خروج
-        </button>
+    <div>
+        <button class="btn dark" id="ownerLoginBtn">دخول المالك</button>
+        <button class="btn red hidden" id="logoutBtn">خروج</button>
     </div>
 </header>
 
 <main class="container">
 
-    <!-- الواجهة الرئيسية -->
     <section class="hero">
-        <h1>مرحباً بك في TWINS</h1>
+        <h1>TWINS CYBER WORLD</h1>
         <p>
-            منصتك التعليمية للأمن السيبراني والبرمجة.
+            عالم الأمن السيبراني والاختراق الأخلاقي.
             <br>
-            تعلّم، اكتشف، وطوّر مهاراتك بطريقة قانونية وآمنة.
+            المعرفة التقنية تبدأ من هنا.
         </p>
     </section>
 
     <!-- الأقسام -->
-    <h2 class="section-heading">الأقسام التعليمية</h2>
-
-    <div id="sectionsGrid" class="grid">
-        <p>جاري تحميل الأقسام...</p>
-    </div>
-
-    <!-- الدروس -->
-    <section id="lessonsArea" class="hidden">
-        <h2 class="section-heading" id="lessonsTitle">الدروس</h2>
-        <button class="btn btn-dark" id="backBtn">العودة للأقسام</button>
-        <div id="lessonsList" style="margin-top:20px"></div>
+    <section id="homeArea">
+        <h2 class="heading">الأقسام الرئيسية</h2>
+        <div class="grid" id="sectionsGrid">
+            جاري تحميل الأقسام...
+        </div>
     </section>
 
-    <!-- الملفات -->
-    <h2 class="section-heading">المكتبة التعليمية</h2>
-    <div id="filesGrid" class="grid">
-        <p>جاري تحميل الملفات...</p>
-    </div>
+    <!-- أجزاء القسم -->
+    <section id="partsArea" class="hidden">
+        <button class="btn dark" id="backSections">← الأقسام</button>
+
+        <h2 class="heading" id="partsHeading">أجزاء القسم</h2>
+
+        <div class="grid" id="partsGrid"></div>
+    </section>
+
+    <!-- الشرح النصي -->
+    <section id="articleArea" class="hidden">
+        <button class="btn dark" id="backParts">← الأجزاء</button>
+
+        <div class="article">
+            <h1 id="articleTitle"></h1>
+            <div class="article-content" id="articleContent"></div>
+        </div>
+
+        <div class="article-navigation">
+            <button class="btn dark" id="previousPart">الجزء السابق</button>
+            <button class="btn red" id="nextPart">الجزء التالي</button>
+        </div>
+    </section>
+
+    <!-- المكتبة -->
+    <section id="libraryArea">
+        <h2 class="heading">المكتبة</h2>
+        <div class="grid" id="filesGrid"></div>
+    </section>
 
     <!-- لوحة المالك -->
     <section id="adminPanel" class="admin-panel hidden">
 
-        <h2>لوحة تحكم المالك</h2>
-
-        <p style="color:#aaa;margin-bottom:20px">
-            يمكنك إدارة الأقسام والدروس وروابط الملفات التعليمية.
-        </p>
+        <h2>لوحة إدارة TWINS</h2>
 
         <!-- إضافة قسم -->
         <div class="admin-box">
-            <h3>إضافة قسم جديد</h3>
+            <h3>إضافة قسم رئيسي</h3>
 
-            <input id="sectionTitle"
-                   class="field"
+            <input id="sectionTitle" class="field"
                    placeholder="اسم القسم">
 
-            <textarea id="sectionDescription"
-                      class="field"
+            <textarea id="sectionDescription" class="field"
                       placeholder="وصف القسم"></textarea>
 
-            <button class="btn btn-red" id="addSectionBtn">
+            <button class="btn red" id="addSectionBtn">
                 إضافة القسم
             </button>
         </div>
 
-        <!-- إضافة درس -->
+        <!-- إضافة جزء وشرحه -->
         <div class="admin-box">
-            <h3>إضافة درس جديد</h3>
+            <h3>إضافة جزء جديد وشرحه</h3>
 
-            <select id="lessonSection" class="field">
-                <option value="">اختر القسم</option>
+            <select id="partSection" class="field">
+                <option value="">اختر القسم الرئيسي</option>
             </select>
 
-            <input id="lessonTitle"
-                   class="field"
-                   placeholder="عنوان الدرس">
+            <input id="partTitle" class="field"
+                   placeholder="عنوان الجزء">
 
-            <textarea id="lessonContent"
-                      class="field"
-                      placeholder="محتوى الدرس"></textarea>
+            <textarea id="partContent" class="field"
+                      placeholder="اكتب الشرح الكامل هنا..."></textarea>
 
-            <input id="lessonVideo"
-                   class="field"
-                   placeholder="رابط الفيديو (اختياري)">
-
-            <input id="lessonPDF"
-                   class="field"
-                   placeholder="رابط PDF (اختياري)">
-
-            <button class="btn btn-red" id="addLessonBtn">
-                إضافة الدرس
+            <button class="btn red" id="addPartBtn">
+                نشر الجزء والشرح
             </button>
         </div>
 
@@ -518,39 +417,36 @@ footer {
         <div class="admin-box">
             <h3>إضافة ملف للمكتبة</h3>
 
-            <input id="fileTitle"
-                   class="field"
+            <input id="fileTitle" class="field"
                    placeholder="اسم الملف">
 
-            <input id="fileURL"
-                   class="field"
+            <input id="fileURL" class="field"
                    placeholder="رابط الملف">
 
-            <input id="fileType"
-                   class="field"
-                   placeholder="نوع الملف، مثال PDF">
+            <input id="fileType" class="field"
+                   placeholder="نوع الملف">
 
-            <button class="btn btn-red" id="addFileBtn">
+            <button class="btn red" id="addFileBtn">
                 إضافة الملف
             </button>
         </div>
 
         <!-- إدارة الأقسام -->
         <div class="admin-box">
-            <h3>إدارة الأقسام</h3>
-            <div id="adminSectionsList"></div>
+            <h3>الأقسام الموجودة</h3>
+            <div id="adminSections"></div>
         </div>
 
-        <!-- إدارة الدروس -->
+        <!-- إدارة الأجزاء -->
         <div class="admin-box">
-            <h3>إدارة الدروس</h3>
-            <div id="adminLessonsList"></div>
+            <h3>الأجزاء والشروحات الموجودة</h3>
+            <div id="adminParts"></div>
         </div>
 
         <!-- إدارة الملفات -->
         <div class="admin-box">
-            <h3>إدارة الملفات</h3>
-            <div id="adminFilesList"></div>
+            <h3>ملفات المكتبة</h3>
+            <div id="adminFiles"></div>
         </div>
 
     </section>
@@ -558,302 +454,258 @@ footer {
 </main>
 
 <footer>
-    TWINS © 2026 — CYBER SECURITY ACADEMY
+    TWINS © 2026 — CYBER WORLD
 </footer>
 
-<!-- نافذة دخول المالك -->
+<!-- تسجيل دخول المالك -->
 <div class="modal hidden" id="loginModal">
     <div class="modal-box">
-
         <h2>دخول المالك</h2>
 
-        <input id="ownerEmail"
-               class="field"
-               type="email"
-               placeholder="البريد الإلكتروني">
+        <input id="ownerEmail" class="field"
+               type="email" placeholder="البريد الإلكتروني">
 
-        <input id="ownerPassword"
-               class="field"
-               type="password"
-               placeholder="كلمة المرور">
+        <input id="ownerPassword" class="field"
+               type="password" placeholder="كلمة المرور">
 
-        <div class="modal-buttons">
-            <button class="btn btn-red" id="loginBtn">
-                دخول
-            </button>
-
-            <button class="btn btn-dark" id="closeLoginBtn">
-                إغلاق
-            </button>
-        </div>
-
+        <button class="btn red" id="loginBtn">دخول</button>
+        <button class="btn dark" id="closeLoginBtn">إغلاق</button>
     </div>
 </div>
 
 <div id="status" class="hidden"></div>
 
-<!-- مكتبة Supabase -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-/* ======================================
-   إعداد الاتصال بمشروع TWINS
-====================================== */
 
-const SUPABASE_URL = "https://eiwejkuyvtcuzkqkbarj.supabase.co";
+/* إعداد Supabase */
 
-const SUPABASE_KEY = "sb_publishable_U8JQ9IT6TWMDGtjIfonB1w_6OrhLcho";
+const SUPABASE_URL =
+"https://eiwejkuyvtcuzkqkbarj.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_U8JQ9IT6TWMDGtjIfonB1w_6OrhLcho";
 
 const db = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY
 );
 
-/* ======================================
-   متغيرات المنصة
-====================================== */
+
+/* متغيرات */
 
 let isOwner = false;
-let currentSection = null;
-let sectionsCache = [];
-let lessonsCache = [];
-let filesCache = [];
+let sections = [];
+let parts = [];
+let files = [];
 
-/* ======================================
-   أدوات مساعدة
-====================================== */
+let currentSection = null;
+let currentPartIndex = 0;
+
+
+/* أدوات */
 
 const $ = id => document.getElementById(id);
-
-function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-    })[char]);
-}
-
-function safeURL(value) {
-    try {
-        const url = new URL(value);
-        if (url.protocol === "https:" || url.protocol === "http:") {
-            return url.href;
-        }
-    } catch (error) {}
-    return "";
-}
 
 function notify(message) {
     $("status").textContent = message;
     $("status").classList.remove("hidden");
 
-    clearTimeout(window.notifyTimer);
+    clearTimeout(window.messageTimer);
 
-    window.notifyTimer = setTimeout(() => {
+    window.messageTimer = setTimeout(() => {
         $("status").classList.add("hidden");
     }, 3500);
 }
 
-function setLoading(button, loading, text = "جاري التنفيذ...") {
-    if (loading) {
-        button.dataset.oldText = button.textContent;
-        button.disabled = true;
-        button.textContent = text;
-    } else {
-        button.disabled = false;
-        button.textContent = button.dataset.oldText || "تنفيذ";
-    }
+function safeURL(value) {
+    try {
+        const url = new URL(value);
+
+        if (
+            url.protocol === "https:" ||
+            url.protocol === "http:"
+        ) {
+            return url.href;
+        }
+    } catch(e) {}
+
+    return "";
 }
 
-/* ======================================
-   شاشة البداية
-====================================== */
+function loading(button, state) {
+    button.disabled = state;
+    button.textContent = state
+        ? "جاري التنفيذ..."
+        : button.dataset.original || "تنفيذ";
+}
 
-$("enterBtn").addEventListener("click", () => {
-    $("splash").style.opacity = "0";
 
-    setTimeout(() => {
-        $("splash").classList.add("hidden");
-    }, 700);
-});
+/* تسجيل الدخول */
 
-/* ======================================
-   نافذة دخول المالك
-====================================== */
-
-$("ownerLoginBtn").addEventListener("click", () => {
+$("ownerLoginBtn").onclick = () => {
     $("loginModal").classList.remove("hidden");
-});
+};
 
-$("closeLoginBtn").addEventListener("click", () => {
+$("closeLoginBtn").onclick = () => {
     $("loginModal").classList.add("hidden");
-});
-
-/* ======================================
-   تسجيل دخول المالك
-====================================== */
+};
 
 async function loginOwner() {
-    const button = $("loginBtn");
 
+    const button = $("loginBtn");
     const email = $("ownerEmail").value.trim();
     const password = $("ownerPassword").value;
 
     if (!email || !password) {
-        notify("اكتب البريد الإلكتروني وكلمة المرور.");
+        notify("اكتب البريد وكلمة المرور.");
         return;
     }
 
-    setLoading(button, true, "جاري التحقق...");
+    loading(button, true);
 
     try {
-        const { data, error } = await db.auth.signInWithPassword({
+
+        const {data,error} = await db.auth.signInWithPassword({
             email,
             password
         });
 
-        if (error) throw error;
+        if(error) throw error;
 
-        const user = data.user;
-
-        const { data: ownerRecord, error: ownerError } = await db
+        const {data:owner,error:ownerError} = await db
             .from("owner_access")
             .select("id")
-            .eq("id", user.id)
+            .eq("id",data.user.id)
             .maybeSingle();
 
-        if (ownerError) throw ownerError;
+        if(ownerError) throw ownerError;
 
-        if (!ownerRecord) {
+        if(!owner) {
             await db.auth.signOut();
-            throw new Error("هذا الحساب ليس حساب المالك.");
+            throw new Error("الحساب ليس حساب المالك.");
         }
 
         isOwner = true;
 
         $("loginModal").classList.add("hidden");
         $("adminPanel").classList.remove("hidden");
+
         $("ownerLoginBtn").classList.add("hidden");
         $("logoutBtn").classList.remove("hidden");
 
         $("ownerPassword").value = "";
 
-        notify("تم تسجيل دخول المالك بنجاح.");
+        notify("تم تسجيل دخول المالك.");
 
-        await loadAllData();
+        await loadAll();
 
-    } catch (error) {
-        notify("تعذر تسجيل الدخول: " + error.message);
-    } finally {
-        setLoading(button, false);
+    } catch(error) {
+        notify("خطأ: " + error.message);
     }
+
+    loading(button, false);
 }
 
-$("loginBtn").addEventListener("click", loginOwner);
+$("loginBtn").onclick = loginOwner;
 
-/* ======================================
-   تسجيل الخروج
-====================================== */
 
-async function logoutOwner() {
-    const { error } = await db.auth.signOut();
+/* تسجيل الخروج */
 
-    if (error) {
-        notify("تعذر تسجيل الخروج: " + error.message);
+$("logoutBtn").onclick = async () => {
+
+    const {error} = await db.auth.signOut();
+
+    if(error) {
+        notify(error.message);
         return;
     }
 
     isOwner = false;
 
     $("adminPanel").classList.add("hidden");
-    $("ownerLoginBtn").classList.remove("hidden");
     $("logoutBtn").classList.add("hidden");
+    $("ownerLoginBtn").classList.remove("hidden");
 
     notify("تم تسجيل الخروج.");
 
-    await loadAllData();
-}
+    await loadAll();
+};
 
-$("logoutBtn").addEventListener("click", logoutOwner);
 
-/* ======================================
-   التحقق من جلسة المالك عند فتح الموقع
-====================================== */
+/* استعادة جلسة المالك */
 
-async function checkOwnerSession() {
-    try {
-        const { data, error } = await db.auth.getSession();
+async function checkSession() {
 
-        if (error) throw error;
+    const {data,error} = await db.auth.getSession();
 
-        const user = data.session?.user;
+    if(error) throw error;
 
-        if (!user) return;
+    const user = data.session?.user;
 
-        const { data: ownerRecord, error: ownerError } = await db
-            .from("owner_access")
-            .select("id")
-            .eq("id", user.id)
-            .maybeSingle();
+    if(!user) return;
 
-        if (ownerError) throw ownerError;
+    const {data:owner,error:ownerError} = await db
+        .from("owner_access")
+        .select("id")
+        .eq("id",user.id)
+        .maybeSingle();
 
-        if (ownerRecord) {
-            isOwner = true;
+    if(ownerError) throw ownerError;
 
-            $("adminPanel").classList.remove("hidden");
-            $("ownerLoginBtn").classList.add("hidden");
-            $("logoutBtn").classList.remove("hidden");
-        } else {
-            await db.auth.signOut();
-        }
+    if(owner) {
+        isOwner = true;
 
-    } catch (error) {
-        console.error("Session error:", error);
+        $("adminPanel").classList.remove("hidden");
+        $("ownerLoginBtn").classList.add("hidden");
+        $("logoutBtn").classList.remove("hidden");
+
+    } else {
+        await db.auth.signOut();
     }
 }
 
-/* ======================================
-   تحميل الأقسام
-====================================== */
+
+/* تحميل الأقسام */
 
 async function loadSections() {
+
     let query = db
         .from("sections")
         .select("*")
-        .order("sort_order", { ascending: true });
+        .order("sort_order");
 
-    if (!isOwner) {
-        query = query.eq("is_visible", true);
+    if(!isOwner) {
+        query = query.eq("is_visible",true);
     }
 
-    const { data, error } = await query;
+    const {data,error} = await query;
 
-    if (error) throw error;
+    if(error) throw error;
 
-    sectionsCache = data || [];
+    sections = data || [];
 
     renderSections();
-    renderSectionSelect();
+    renderSectionOptions();
     renderAdminSections();
 }
 
-/* ======================================
-   عرض الأقسام
-====================================== */
+
+/* عرض الأقسام */
 
 function renderSections() {
+
     const grid = $("sectionsGrid");
     grid.innerHTML = "";
 
-    if (!sectionsCache.length) {
-        grid.innerHTML = "<p>لا توجد أقسام منشورة حالياً.</p>";
+    if(!sections.length) {
+        grid.textContent = "لا توجد أقسام حالياً.";
         return;
     }
 
-    sectionsCache.forEach(section => {
+    sections.forEach(section => {
+
         const card = document.createElement("div");
         card.className = "card";
 
@@ -861,390 +713,288 @@ function renderSections() {
         title.textContent = section.title;
 
         const description = document.createElement("p");
-        description.textContent = section.description || "قسم تعليمي";
+        description.textContent =
+            section.description || "استكشف محتويات هذا القسم.";
 
         const button = document.createElement("button");
-        button.className = "btn btn-red";
-        button.textContent = "عرض الدروس";
+        button.className = "btn red";
+        button.textContent = "استكشاف القسم";
 
-        button.addEventListener("click", () => {
-            openSection(section.id, section.title);
-        });
+        button.onclick = () => openSection(section.id);
 
-        card.append(title, description, button);
+        card.append(title,description,button);
+        grid.appendChild(card);
+    });
+}
+
+
+/* فتح القسم وعرض أجزائه */
+
+async function openSection(id) {
+
+    currentSection = id;
+
+    const section = sections.find(s => s.id === id);
+
+    $("partsHeading").textContent =
+        section ? section.title : "أجزاء القسم";
+
+    $("homeArea").classList.add("hidden");
+    $("libraryArea").classList.add("hidden");
+    $("articleArea").classList.add("hidden");
+    $("partsArea").classList.remove("hidden");
+
+    await loadParts(id);
+
+    $("partsArea").scrollIntoView({behavior:"smooth"});
+}
+
+
+/* تحميل الأجزاء */
+
+async function loadParts(sectionId) {
+
+    let query = db
+        .from("lessons")
+        .select("*")
+        .eq("section_id",sectionId)
+        .order("sort_order");
+
+    if(!isOwner) {
+        query = query.eq("is_visible",true);
+    }
+
+    const {data,error} = await query;
+
+    if(error) throw error;
+
+    parts = data || [];
+
+    renderParts();
+}
+
+
+/* عرض الأجزاء */
+
+function renderParts() {
+
+    const grid = $("partsGrid");
+    grid.innerHTML = "";
+
+    if(!parts.length) {
+        grid.textContent = "لا توجد أجزاء منشورة في هذا القسم.";
+        return;
+    }
+
+    parts.forEach((part,index) => {
+
+        const card = document.createElement("div");
+        card.className = "card part-card";
+
+        const number = document.createElement("div");
+        number.className = "part-number";
+        number.textContent = "الجزء " + (index + 1);
+
+        const title = document.createElement("h3");
+        title.textContent = part.title;
+
+        const description = document.createElement("p");
+        description.textContent = "اضغط لقراءة الشرح الكامل.";
+
+        const button = document.createElement("button");
+        button.className = "btn red";
+        button.textContent = "قراءة الشرح";
+
+        button.onclick = () => openArticle(index);
+
+        card.append(number,title,description,button);
 
         grid.appendChild(card);
     });
 }
 
-/* ======================================
-   فتح قسم
-====================================== */
 
-async function openSection(sectionId, title) {
-    currentSection = sectionId;
+/* فتح الشرح */
 
-    $("lessonsArea").classList.remove("hidden");
-    $("lessonsTitle").textContent = title;
+function openArticle(index) {
 
-    $("lessonsList").innerHTML = "<p>جاري تحميل الدروس...</p>";
+    currentPartIndex = index;
 
-    $("lessonsArea").scrollIntoView({
-        behavior: "smooth"
-    });
+    const part = parts[index];
 
-    await loadLessons(sectionId);
+    if(!part) return;
+
+    $("partsArea").classList.add("hidden");
+    $("articleArea").classList.remove("hidden");
+
+    $("articleTitle").textContent = part.title;
+    $("articleContent").textContent =
+        part.content || "لا يوجد شرح لهذا الجزء حتى الآن.";
+
+    $("articleArea").scrollIntoView({behavior:"smooth"});
+
+    $("previousPart").disabled = index === 0;
+    $("nextPart").disabled = index === parts.length - 1;
 }
 
-/* ======================================
-   العودة للأقسام
-====================================== */
 
-$("backBtn").addEventListener("click", () => {
-    $("lessonsArea").classList.add("hidden");
+/* السابق والتالي */
 
-    $("sectionsGrid").scrollIntoView({
-        behavior: "smooth"
-    });
-});
-
-/* ======================================
-   تحميل الدروس
-====================================== */
-
-async function loadLessons(sectionId = null) {
-    let query = db
-        .from("lessons")
-        .select("*")
-        .order("sort_order", { ascending: true });
-
-    if (sectionId) {
-        query = query.eq("section_id", sectionId);
+$("previousPart").onclick = () => {
+    if(currentPartIndex > 0) {
+        openArticle(currentPartIndex - 1);
     }
+};
 
-    if (!isOwner) {
-        query = query.eq("is_visible", true);
+$("nextPart").onclick = () => {
+    if(currentPartIndex < parts.length - 1) {
+        openArticle(currentPartIndex + 1);
     }
+};
 
-    const { data, error } = await query;
 
-    if (error) throw error;
+/* الرجوع */
 
-    lessonsCache = data || [];
+$("backSections").onclick = () => {
 
-    if (sectionId) {
-        renderLessons(lessonsCache);
-    }
+    $("partsArea").classList.add("hidden");
+    $("homeArea").classList.remove("hidden");
+    $("libraryArea").classList.remove("hidden");
 
-    renderAdminLessons();
-}
+    currentSection = null;
+};
 
-/* ======================================
-   عرض الدروس
-====================================== */
+$("backParts").onclick = () => {
 
-function renderLessons(lessons) {
-    const list = $("lessonsList");
-    list.innerHTML = "";
+    $("articleArea").classList.add("hidden");
+    $("partsArea").classList.remove("hidden");
+};
 
-    if (!lessons.length) {
-        list.innerHTML = "<p>لا توجد دروس في هذا القسم حتى الآن.</p>";
-        return;
-    }
 
-    lessons.forEach(lesson => {
-        const box = document.createElement("div");
-        box.className = "lesson";
+/* خيارات الأقسام داخل لوحة المالك */
 
-        const title = document.createElement("h3");
-        title.textContent = lesson.title;
+function renderSectionOptions() {
 
-        const content = document.createElement("p");
-        content.textContent = lesson.content || "لا يوجد وصف لهذا الدرس.";
-
-        const links = document.createElement("div");
-        links.className = "lesson-links";
-
-        const videoURL = safeURL(lesson.video_url);
-        const pdfURL = safeURL(lesson.pdf_url);
-
-        if (videoURL) {
-            const video = document.createElement("a");
-            video.href = videoURL;
-            video.target = "_blank";
-            video.rel = "noopener noreferrer";
-            video.textContent = "مشاهدة الفيديو";
-            links.appendChild(video);
-        }
-
-        if (pdfURL) {
-            const pdf = document.createElement("a");
-            pdf.href = pdfURL;
-            pdf.target = "_blank";
-            pdf.rel = "noopener noreferrer";
-            pdf.textContent = "فتح ملف PDF";
-            links.appendChild(pdf);
-        }
-
-        box.append(title, content, links);
-        list.appendChild(box);
-    });
-}
-
-/* ======================================
-   قائمة اختيار القسم
-====================================== */
-
-function renderSectionSelect() {
-    const select = $("lessonSection");
+    const select = $("partSection");
 
     const oldValue = select.value;
 
-    select.innerHTML = '<option value="">اختر القسم</option>';
+    select.innerHTML =
+        '<option value="">اختر القسم الرئيسي</option>';
 
-    sectionsCache.forEach(section => {
+    sections.forEach(section => {
+
         const option = document.createElement("option");
+
         option.value = section.id;
         option.textContent = section.title;
+
         select.appendChild(option);
     });
 
-    if (oldValue) select.value = oldValue;
+    if(oldValue) select.value = oldValue;
 }
 
-/* ======================================
-   إضافة قسم
-====================================== */
 
-async function addSection() {
+/* إضافة قسم */
+
+$("addSectionBtn").onclick = async () => {
+
     const button = $("addSectionBtn");
 
     const title = $("sectionTitle").value.trim();
     const description = $("sectionDescription").value.trim();
 
-    if (!title) {
-        notify("اكتب اسم القسم أولاً.");
+    if(!title) {
+        notify("اكتب اسم القسم.");
         return;
     }
 
-    setLoading(button, true);
+    loading(button,true);
 
     try {
-        const { error } = await db
+
+        const {error} = await db
             .from("sections")
             .insert({
                 title,
                 description,
-                is_visible: true
+                is_visible:true
             });
 
-        if (error) throw error;
+        if(error) throw error;
 
         $("sectionTitle").value = "";
         $("sectionDescription").value = "";
 
-        notify("تمت إضافة القسم.");
+        notify("تم إنشاء القسم.");
 
         await loadSections();
 
-    } catch (error) {
+    } catch(error) {
         notify("تعذر إضافة القسم: " + error.message);
-    } finally {
-        setLoading(button, false);
     }
-}
 
-$("addSectionBtn").addEventListener("click", addSection);
+    loading(button,false);
+};
 
-/* ======================================
-   إضافة درس
-====================================== */
 
-async function addLesson() {
-    const button = $("addLessonBtn");
+/* إضافة جزء وشرح */
 
-    const sectionId = $("lessonSection").value;
-    const title = $("lessonTitle").value.trim();
-    const content = $("lessonContent").value.trim();
+$("addPartBtn").onclick = async () => {
 
-    const video = $("lessonVideo").value.trim();
-    const pdf = $("lessonPDF").value.trim();
+    const button = $("addPartBtn");
 
-    if (!sectionId || !title) {
-        notify("اختر القسم واكتب عنوان الدرس.");
+    const sectionId = $("partSection").value;
+    const title = $("partTitle").value.trim();
+    const content = $("partContent").value.trim();
+
+    if(!sectionId || !title || !content) {
+        notify("اختر القسم واكتب العنوان والشرح.");
         return;
     }
 
-    if (video && !safeURL(video)) {
-        notify("رابط الفيديو غير صحيح. استخدم رابط HTTP أو HTTPS.");
-        return;
-    }
-
-    if (pdf && !safeURL(pdf)) {
-        notify("رابط PDF غير صحيح. استخدم رابط HTTP أو HTTPS.");
-        return;
-    }
-
-    setLoading(button, true);
+    loading(button,true);
 
     try {
-        const { error } = await db
+
+        const {error} = await db
             .from("lessons")
             .insert({
-                section_id: sectionId,
+                section_id:sectionId,
                 title,
                 content,
-                video_url: video || null,
-                pdf_url: pdf || null,
-                is_visible: true
+                is_visible:true
             });
 
-        if (error) throw error;
+        if(error) throw error;
 
-        $("lessonTitle").value = "";
-        $("lessonContent").value = "";
-        $("lessonVideo").value = "";
-        $("lessonPDF").value = "";
+        $("partTitle").value = "";
+        $("partContent").value = "";
 
-        notify("تمت إضافة الدرس.");
+        notify("تم نشر الجزء والشرح بنجاح.");
 
-        await loadLessons();
+        await loadAll();
 
-        if (currentSection === sectionId) {
-            await loadLessons(sectionId);
-        }
-
-    } catch (error) {
-        notify("تعذر إضافة الدرس: " + error.message);
-    } finally {
-        setLoading(button, false);
-    }
-}
-
-$("addLessonBtn").addEventListener("click", addLesson);
-
-/* ======================================
-   تحميل ملفات المكتبة
-====================================== */
-
-async function loadFiles() {
-    const { data, error } = await db
-        .from("site_files")
-        .select("*")
-        .order("created_at", { ascending: false });
-
-    if (error) throw error;
-
-    filesCache = data || [];
-
-    renderFiles();
-    renderAdminFiles();
-}
-
-/* ======================================
-   عرض ملفات المكتبة
-====================================== */
-
-function renderFiles() {
-    const grid = $("filesGrid");
-    grid.innerHTML = "";
-
-    if (!filesCache.length) {
-        grid.innerHTML = "<p>لا توجد ملفات مضافة حالياً.</p>";
-        return;
+    } catch(error) {
+        notify("تعذر نشر الجزء: " + error.message);
     }
 
-    filesCache.forEach(file => {
-        const url = safeURL(file.file_url);
+    loading(button,false);
+};
 
-        if (!url) return;
 
-        const card = document.createElement("div");
-        card.className = "card";
-
-        const title = document.createElement("h3");
-        title.textContent = file.title;
-
-        const type = document.createElement("p");
-        type.textContent = file.file_type || "ملف تعليمي";
-
-        const link = document.createElement("a");
-        link.href = url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = "فتح الملف";
-        link.className = "btn btn-red";
-        link.style.display = "inline-block";
-        link.style.marginTop = "15px";
-        link.style.textDecoration = "none";
-
-        card.append(title, type, link);
-        grid.appendChild(card);
-    });
-}
-
-/* ======================================
-   إضافة ملف للمكتبة
-====================================== */
-
-async function addFile() {
-    const button = $("addFileBtn");
-
-    const title = $("fileTitle").value.trim();
-    const url = $("fileURL").value.trim();
-    const type = $("fileType").value.trim();
-
-    if (!title || !url) {
-        notify("اكتب اسم الملف والرابط.");
-        return;
-    }
-
-    if (!safeURL(url)) {
-        notify("الرابط غير صحيح. استخدم HTTP أو HTTPS.");
-        return;
-    }
-
-    setLoading(button, true);
-
-    try {
-        const { error } = await db
-            .from("site_files")
-            .insert({
-                title,
-                file_url: url,
-                file_type: type || "ملف تعليمي"
-            });
-
-        if (error) throw error;
-
-        $("fileTitle").value = "";
-        $("fileURL").value = "";
-        $("fileType").value = "";
-
-        notify("تمت إضافة الملف.");
-
-        await loadFiles();
-
-    } catch (error) {
-        notify("تعذر إضافة الملف: " + error.message);
-    } finally {
-        setLoading(button, false);
-    }
-}
-
-$("addFileBtn").addEventListener("click", addFile);
-
-/* ======================================
-   إدارة الأقسام
-====================================== */
+/* إدارة الأقسام */
 
 function renderAdminSections() {
-    const list = $("adminSectionsList");
+
+    const list = $("adminSections");
     list.innerHTML = "";
 
-    if (!isOwner) return;
+    if(!isOwner) return;
 
-    sectionsCache.forEach(section => {
+    sections.forEach(section => {
+
         const item = document.createElement("div");
         item.className = "admin-item";
 
@@ -1255,115 +1005,235 @@ function renderAdminSections() {
         button.className = "delete-btn";
         button.textContent = "حذف";
 
-        button.addEventListener("click", () => {
-            deleteSection(section.id, section.title);
-        });
+        button.onclick = () => deleteSection(section.id);
 
-        item.append(name, button);
+        item.append(name,button);
         list.appendChild(item);
     });
 
-    if (!sectionsCache.length) {
+    if(!sections.length) {
         list.textContent = "لا توجد أقسام.";
     }
 }
 
-async function deleteSection(id, title) {
-    if (!confirm("هل تريد حذف القسم: " + title + "؟ سيتم حذف دروسه أيضاً.")) {
-        return;
-    }
+
+/* حذف قسم */
+
+async function deleteSection(id) {
+
+    if(!confirm("هل تريد حذف هذا القسم وكل أجزائه؟")) return;
 
     try {
-        const { error } = await db
+
+        const {error} = await db
             .from("sections")
             .delete()
-            .eq("id", id);
+            .eq("id",id);
 
-        if (error) throw error;
+        if(error) throw error;
 
         notify("تم حذف القسم.");
 
-        if (currentSection === id) {
+        if(currentSection === id) {
             currentSection = null;
-            $("lessonsArea").classList.add("hidden");
+            $("partsArea").classList.add("hidden");
+            $("homeArea").classList.remove("hidden");
         }
 
-        await loadAllData();
+        await loadAll();
 
-    } catch (error) {
-        notify("تعذر حذف القسم: " + error.message);
+    } catch(error) {
+        notify("تعذر الحذف: " + error.message);
     }
 }
 
-/* ======================================
-   إدارة الدروس
-====================================== */
 
-function renderAdminLessons() {
-    const list = $("adminLessonsList");
+/* إدارة الأجزاء */
+
+async function renderAdminParts() {
+
+    const list = $("adminParts");
     list.innerHTML = "";
 
-    if (!isOwner) return;
+    if(!isOwner) return;
 
-    lessonsCache.forEach(lesson => {
+    const {data,error} = await db
+        .from("lessons")
+        .select("id,title,section_id")
+        .order("created_at",{ascending:false});
+
+    if(error) {
+        list.textContent = "تعذر تحميل الأجزاء.";
+        return;
+    }
+
+    (data || []).forEach(part => {
+
         const item = document.createElement("div");
         item.className = "admin-item";
 
         const name = document.createElement("span");
-        name.textContent = lesson.title;
+        name.textContent = part.title;
 
         const button = document.createElement("button");
         button.className = "delete-btn";
         button.textContent = "حذف";
 
-        button.addEventListener("click", () => {
-            deleteLesson(lesson.id, lesson.title);
-        });
+        button.onclick = () => deletePart(part.id);
 
-        item.append(name, button);
+        item.append(name,button);
         list.appendChild(item);
     });
 
-    if (!lessonsCache.length) {
-        list.textContent = "لا توجد دروس.";
+    if(!data?.length) {
+        list.textContent = "لا توجد أجزاء.";
     }
 }
 
-async function deleteLesson(id, title) {
-    if (!confirm("هل تريد حذف الدرس: " + title + "؟")) return;
+
+/* حذف جزء */
+
+async function deletePart(id) {
+
+    if(!confirm("هل تريد حذف هذا الجزء وشرحه؟")) return;
 
     try {
-        const { error } = await db
+
+        const {error} = await db
             .from("lessons")
             .delete()
-            .eq("id", id);
+            .eq("id",id);
 
-        if (error) throw error;
+        if(error) throw error;
 
-        notify("تم حذف الدرس.");
+        notify("تم حذف الجزء.");
 
-        await loadLessons();
+        await loadAll();
 
-        if (currentSection) {
-            await loadLessons(currentSection);
+        if(currentSection) {
+            await loadParts(currentSection);
         }
 
-    } catch (error) {
-        notify("تعذر حذف الدرس: " + error.message);
+    } catch(error) {
+        notify("تعذر حذف الجزء: " + error.message);
     }
 }
 
-/* ======================================
-   إدارة ملفات المكتبة
-====================================== */
+
+/* المكتبة */
+
+async function loadFiles() {
+
+    const {data,error} = await db
+        .from("site_files")
+        .select("*")
+        .order("created_at",{ascending:false});
+
+    if(error) throw error;
+
+    files = data || [];
+
+    renderFiles();
+    renderAdminFiles();
+}
+
+
+function renderFiles() {
+
+    const grid = $("filesGrid");
+    grid.innerHTML = "";
+
+    if(!files.length) {
+        grid.textContent = "لا توجد ملفات.";
+        return;
+    }
+
+    files.forEach(file => {
+
+        const url = safeURL(file.file_url);
+        if(!url) return;
+
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const title = document.createElement("h3");
+        title.textContent = file.title;
+
+        const type = document.createElement("p");
+        type.textContent = file.file_type || "ملف";
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "فتح الملف";
+        link.className = "btn red";
+        link.style.display = "inline-block";
+        link.style.marginTop = "12px";
+        link.style.textDecoration = "none";
+
+        card.append(title,type,link);
+        grid.appendChild(card);
+    });
+}
+
+
+/* إضافة ملف */
+
+$("addFileBtn").onclick = async () => {
+
+    const button = $("addFileBtn");
+
+    const title = $("fileTitle").value.trim();
+    const url = $("fileURL").value.trim();
+    const type = $("fileType").value.trim();
+
+    if(!title || !safeURL(url)) {
+        notify("اكتب اسم الملف ورابطاً صحيحاً.");
+        return;
+    }
+
+    loading(button,true);
+
+    try {
+
+        const {error} = await db
+            .from("site_files")
+            .insert({
+                title,
+                file_url:url,
+                file_type:type || "ملف"
+            });
+
+        if(error) throw error;
+
+        $("fileTitle").value = "";
+        $("fileURL").value = "";
+        $("fileType").value = "";
+
+        notify("تمت إضافة الملف.");
+
+        await loadFiles();
+
+    } catch(error) {
+        notify("تعذر إضافة الملف: " + error.message);
+    }
+
+    loading(button,false);
+};
+
+
+/* إدارة ملفات المكتبة */
 
 function renderAdminFiles() {
-    const list = $("adminFilesList");
+
+    const list = $("adminFiles");
     list.innerHTML = "";
 
-    if (!isOwner) return;
+    if(!isOwner) return;
 
-    filesCache.forEach(file => {
+    files.forEach(file => {
+
         const item = document.createElement("div");
         item.className = "admin-item";
 
@@ -1374,84 +1244,81 @@ function renderAdminFiles() {
         button.className = "delete-btn";
         button.textContent = "حذف";
 
-        button.addEventListener("click", () => {
-            deleteFile(file.id, file.title);
-        });
+        button.onclick = async () => {
 
-        item.append(name, button);
+            if(!confirm("هل تريد حذف هذا الملف؟")) return;
+
+            const {error} = await db
+                .from("site_files")
+                .delete()
+                .eq("id",file.id);
+
+            if(error) {
+                notify(error.message);
+                return;
+            }
+
+            notify("تم حذف الملف.");
+            await loadFiles();
+        };
+
+        item.append(name,button);
         list.appendChild(item);
     });
 
-    if (!filesCache.length) {
+    if(!files.length) {
         list.textContent = "لا توجد ملفات.";
     }
 }
 
-async function deleteFile(id, title) {
-    if (!confirm("هل تريد حذف الملف: " + title + "؟")) return;
 
-    try {
-        const { error } = await db
-            .from("site_files")
-            .delete()
-            .eq("id", id);
+/* تحميل كل البيانات */
 
-        if (error) throw error;
+async function loadAll() {
 
-        notify("تم حذف الملف.");
+    await loadSections();
 
-        await loadFiles();
+    await loadFiles();
 
-    } catch (error) {
-        notify("تعذر حذف الملف: " + error.message);
-    }
+    await renderAdminParts();
 }
 
-/* ======================================
-   تحميل بيانات المنصة
-====================================== */
 
-async function loadAllData() {
-    try {
-        await loadSections();
-        await loadLessons();
-        await loadFiles();
-
-    } catch (error) {
-        console.error(error);
-        notify("تعذر تحميل البيانات: " + error.message);
-    }
-}
-
-/* ======================================
-   تشغيل المنصة
-====================================== */
+/* تشغيل */
 
 async function startApp() {
-    try {
-        await checkOwnerSession();
-        await loadAllData();
 
-    } catch (error) {
+    try {
+
+        await checkSession();
+
+        await loadAll();
+
+    } catch(error) {
+
         console.error(error);
-        notify("حدث خطأ أثناء تشغيل المنصة: " + error.message);
+
+        notify("خطأ في الاتصال: " + error.message);
     }
 }
 
 startApp();
 
-/* ======================================
-   متابعة تغير حالة تسجيل الدخول
-====================================== */
 
-db.auth.onAuthStateChange((event, session) => {
-    if (event === "SIGNED_OUT") {
+/* متابعة الجلسة */
+
+db.auth.onAuthStateChange((event,session) => {
+
+    if(event === "SIGNED_OUT") {
+
         isOwner = false;
+
         $("adminPanel").classList.add("hidden");
-        $("ownerLoginBtn").classList.remove("hidden");
         $("logoutBtn").classList.add("hidden");
+        $("ownerLoginBtn").classList.remove("hidden");
     }
 });
+
 </script>
 
 </body>
